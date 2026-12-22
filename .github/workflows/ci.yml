@@ -31,5 +31,7 @@ jobs:
           unzip -tq release/Bloodknell-Source.zip
       - name: Exercise all CPU matchups
         run: npm run test:balance
+      - name: Check design previews and layout fallbacks
+        run: node scripts/check-design.mjs
       - name: Play on desktop and touch layouts
         run: npm run smoke
