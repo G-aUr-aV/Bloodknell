@@ -1,0 +1,35 @@
+{
+  "name": "bloodknell",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A martial arts game for the drowned city of Orra",
+  "scripts": {
+    "build": "node scripts/build.mjs --release",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "check": "npm run lint && npm test && npm run build && node scripts/verify.mjs",
+    "lint": "oxlint --deny-warnings src scripts tests",
+    "format": "prettier --write src scripts/*.{js,mjs} tests",
+    "smoke": "node scripts/play.mjs --standalone",
+    "test:practice": "node scripts/practice.mjs --standalone && node scripts/play.mjs --standalone --demo",
+    "test:balance": "node scripts/balance.mjs 56",
+    "package": "npm run check && node scripts/package.mjs",
+    "test:layouts": "node scripts/layouts.mjs",
+    "test:controls": "node scripts/controller.mjs && node scripts/versus.mjs --standalone",
+    "test:matrix": "node scripts/matrix.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.2.5",
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "@fontsource/cinzel": "^5.2.5",
+    "esbuild": "0.28.2",
+    "oxlint": "1.98.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6"
+  }
+}

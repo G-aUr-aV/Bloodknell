@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Bloodknell · Combatant selection studies</title>
+<style>
+@font-face{font-family:b;src:url(../assets/font/condensed.woff2)}
+@font-face{font-family:c;src:url(../assets/font/black.woff2)}
+@font-face{font-family:t;src:url(../assets/font/body.woff2)}
+@font-face{font-family:s;src:url(../assets/font/serif.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#090709;color:#fff2d4;font:1.6vw b}main{width:100vw;height:56.25vw;overflow:hidden;position:relative;isolation:isolate;background:#100b0c url(../assets/art/key.webp) left top / auto 145%}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 7vw #090405a0}
+header,footer{position:absolute;left:5%;z-index:2;width:90%;display:flex;justify-content:space-between;align-items:center;letter-spacing:.13em;font:1.4vw b;text-transform:uppercase}
+header{top:5%}footer{bottom:4%}header img{width:14vw}header i{font-style:normal;font-size:1.6vw;text-shadow:0 .2vw .4vw #000}
+.ink{font:2vw c;text-transform:uppercase;letter-spacing:.04em;padding:1vw 3.6vw;background:#d42c1f;color:ivory;transform:skew(-8deg);clip-path:polygon(3% 9%,100% 0%,97% 85%,85% 85%,99% 92%,0 100%,3% 76%,0 74%)}
+.look{position:absolute;inset:0;z-index:-1;background:var(--img) right center / auto 111% no-repeat;mask-image:linear-gradient(110deg,transparent 32%,#000 53%)}.look:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0c0809 1%,transparent 41%,transparent 84%,#10070990)}
+.lineup{position:absolute;display:flex;gap:.6vw;left:6%;bottom:18%;transform:skewX(-10deg)}
+.lineup span{width:9vw;height:8.5vw;overflow:hidden;opacity:.7;background:black}
+.lineup span.on{box-shadow:0 0 0 .33vw #ffe2a2;opacity:1;transform:translateY(-.5vw)}
+.lineup span img{width:100%;height:100%;object-fit:cover;transform:skewX(10deg) scale(1.25)}
+.detail{position:absolute;left:6%;top:22%;width:45%}
+small{font:1.45vw b;text-transform:uppercase;letter-spacing:.18em;color:#ffb966}
+h1{font:9vw/.94 c;letter-spacing:-.03em;text-transform:uppercase;margin:.5vw 0;transform:skew(-7deg)}
+p{font:1.55vw/1.32 t;margin:.8vw 0;width:86%;color:#edd9c7}
+strong{font:1.8vw b;text-transform:uppercase}
+.B .look{width:44%;mask-image:linear-gradient(160deg,black 53%,transparent 83%);background-position:30% center;}
+.B .detail{left:46%;top:25%;width:30%}
+.B .detail h1{font-family:s;font-size:6vw;margin:1.6vw 0}
+.B .lineup{display:grid;transform:none;grid-template-columns:1fr 1fr;right:6%;left:auto;bottom:26%}
+.B .lineup span{width:8vw;height:8vw}.B .lineup span img{transform:none}
+.B .lineup span.on{transform:scale(1.02)}
+.B header img{order:2}.B footer{flex-direction:row-reverse}
+.C .look{display:none}.C .lineup{top:18%;left:6%;bottom:auto;width:88%;gap:.35vw}
+.C .lineup span{width:14%;height:26vw}.C .lineup span.on{width:33%}
+.C .detail{top:70%;width:90%;display:grid;grid-template-columns:25% 60%;}
+.C .detail h1{grid-column:1;grid-row:1/3;font-size:7vw}
+.C .detail strong{display:none}.C .detail p{margin:.15vw 0}
+.C .lineup span img{object-position:45% 50%}
+.C footer{bottom:4%}
+.B,.C{background:linear-gradient(130deg,#100c0eaa,#10090cff),url(../assets/arena/dusk.webp) center 15% / cover}.B .look{mask-image:linear-gradient(90deg,black 68%,transparent 100%)}.B .detail p{width:94%}.A .look{mask-image:linear-gradient(108deg,transparent 38%,black 57%)}.A p{width:78%}.lineup span:not(.on){opacity:.88}.C .lineup span img{object-position:45% 50%}.C .lineup span{border-right:1px solid #cb9865}</style>
+<div id="screen"></div><script>
+const all=['yara','izen','bram','vela','kavi','nima'];
+function show(dir,second=false){
+ const id=second?'izen':'yara'
+ document.querySelector('#screen').innerHTML='<main class="'+dir+'" style="--img:url(../assets/art/'+id+'.webp)"><header><img src="../assets/art/logo.webp"><i>Arcade &nbsp; / &nbsp; '+(second?'Choose your echo':'Choose your fighter')+'</i></header><div class="look"></div><div class="detail"><small>'+(second?'Echo of the drowned':'The red courier')+'</small><h1>'+id+'</h1><strong>'+(second?'Assist &nbsp; / &nbsp; Undertow':'Boxing &nbsp; / &nbsp; Rushdown')+'</strong><p>'+(second?'Izen sends a wave across the floor. Catch a rival trying to back away.':'Stay in close. Turn quick body blows into a rising knockout punch.')+'</p></div><div class="lineup">'+all.map(a=>'<span class="'+(a===id?'on':'')+'"><img src="../assets/art/'+a+'.webp"></span>').join('')+'</div><footer><div>'+(second?'Fighter &nbsp; / &nbsp; Yara':'Esc &nbsp; Back')+'</div><div class="ink">'+(second?'Bind echo':'Choose Yara')+'</div></footer></main>'
+}
+const hash=location.hash.slice(1);show(hash[0]||'A',hash[1]==='2')
+</script>
+</html>

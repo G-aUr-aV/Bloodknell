@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {"browser":true, "es2022":true},
+  "globals": {"Phaser":"readonly", "__VOICE_MS__":"readonly"},
+  "rules": {"no-undef":"error", "no-unused-vars":"error"},
+  "overrides":[{"files":["scripts/**","tests/**"],"env":{"node":true,"browser":true}}]
+}

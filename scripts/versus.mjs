@@ -1,0 +1,106 @@
+import { harness, click, shot } from './browser.mjs'
+import assert from 'node:assert/strict'
+const has = (k) => process.argv.includes('--' + k)
+const engine = has('webkit') ? 'webkit' : has('firefox') ? 'firefox' : 'chromium'
+const h = await harness(engine, { standalone: has('standalone'), gl: has('gl') })
+try {
+  const p = await h.make(1280, 720)
+  const go = (k) => click(p, k)
+  const wait = (sel, timeout = 6000) => p.locator(sel).first().waitFor({ timeout })
+  const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('bloodknell.v1')))
+  const shotAt = (name, delay = 200) => shot(p, engine + '-local-' + name, delay)
+  const hp = (i) =>
+    p
+      .locator('.player-' + i + ' [role=meter]')
+      .getAttribute('aria-valuenow')
+      .then(Number)
+  await p.goto(h.url)
+  await go('mode:local')
+  for (const id of ['yara', 'izen', 'miri', 'sena']) {
+    await go('pick:' + id)
+    await go('select')
+  }
+  await go('stage:dusk')
+  await go('fight')
+  await wait('.versus')
+  await go('skip')
+  await wait('#hud[data-phase="fight"]')
+  const [a, b] = await Promise.all([hp(0), hp(1)])
+  await shotAt('start', 620)
+  await p.keyboard.down('d')
+  await p.keyboard.down('ArrowLeft')
+  await p.waitForTimeout(320)
+  await p.keyboard.up('ArrowLeft')
+  await p.keyboard.up('d')
+  await p.keyboard.press('j')
+  await p.waitForTimeout(410)
+  assert((await hp(0)) < a, 'P2 hits P1')
+  await p.keyboard.press('f')
+  await p.waitForTimeout(410)
+  assert((await hp(1)) < b, 'P1 hits P2')
+  await p.keyboard.press('m')
+  await go('tab:0')
+  await go('player:1')
+  assert.match(await p.locator('.guide-map').textContent(), /StrikeJ/)
+  await go('tab:2')
+  assert.equal(await p.locator('.guide-fighter strong').textContent(), 'Miri')
+  await p.keyboard.press('Escape')
+  await go('resume')
+  await p.keyboard.down('d')
+  let finished = false
+  for (let j = 0; j < 570; j++) {
+    if (await p.locator('.rite-act').count()) {
+      await p.keyboard.up('d')
+      await shotAt('rite', 210)
+      await go('rite')
+      await wait('.cutin')
+      await shotAt('decisive', 1120)
+      finished = true
+      break
+    }
+    if (await p.locator('.result').count()) break
+    await p.keyboard.press(j % 7 === 3 ? 'r' : j % 3 === 2 ? 'h' : 'f', { delay: 55 })
+    await p.waitForTimeout(97)
+  }
+  await wait('.result', 8500)
+  assert(finished)
+  assert.equal(await p.locator('.outcome h1').textContent(), 'Player 1 wins')
+  await shotAt('result')
+  const data = await state()
+  assert.equal(data.wins + data.losses, 0)
+  await go('watch')
+  await wait('.playback')
+  const play = p.locator('.playback input')
+  const cursor = () => play.evaluate((e) => Number(e.value))
+  await shotAt('replay')
+  await go('replay-toggle')
+  const pos = await cursor()
+  await p.waitForTimeout(250)
+  assert.equal(await cursor(), pos)
+  await p.keyboard.press('ArrowLeft')
+  assert.equal(await cursor(), Math.max(0, pos - 300))
+  await go('replay-speed')
+  assert.equal(await p.locator('.rate').textContent(), '1.5×')
+  await play.fill(String(Number(await play.getAttribute('max')) - 55))
+  await go('replay-toggle')
+  await p.waitForTimeout(920)
+  assert.equal(await cursor(), Number(await play.getAttribute('max')))
+  await go('replay-zero')
+  await p.waitForTimeout(660)
+  assert((await cursor()) > 5)
+  assert((await cursor()) < 140)
+  await go('replay-back')
+  await wait('.result')
+  assert.deepEqual(data, await state())
+  await go('again')
+  await wait('#hud[data-phase="fight"]')
+  await go('pause')
+  await go('repick')
+  await wait('.roster')
+  assert.deepEqual(h.errors, [])
+  console.log(
+    'PASS two-player keyboard, P2 move list, KO, Last Rite, player result, replay, seek, speed, replay to rematch and reselect'
+  )
+} finally {
+  await h.close()
+}

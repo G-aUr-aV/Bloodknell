@@ -1,0 +1,13 @@
+node_modules/
+.tmp/
+dist/
+release/*
+!release/Bloodknell.html
+!release/Bloodknell-Gameplay.mp4
+studio/original/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+.DS_Store
