@@ -42,6 +42,8 @@ function show(dir,second=false){
  const id=second?'izen':'yara'
  document.querySelector('#screen').innerHTML='<main class="'+dir+'" style="--img:url(../assets/art/'+id+'.webp)"><header><img src="../assets/art/logo.webp"><i>Arcade &nbsp; / &nbsp; '+(second?'Choose your echo':'Choose your fighter')+'</i></header><div class="look"></div><div class="detail"><small>'+(second?'Echo of the drowned':'The red courier')+'</small><h1>'+id+'</h1><strong>'+(second?'Assist &nbsp; / &nbsp; Undertow':'Boxing &nbsp; / &nbsp; Rushdown')+'</strong><p>'+(second?'Izen sends a wave across the floor. Catch a rival trying to back away.':'Stay in close. Turn quick body blows into a rising knockout punch.')+'</p></div><div class="lineup">'+all.map(a=>'<span class="'+(a===id?'on':'')+'"><img src="../assets/art/'+a+'.webp"></span>').join('')+'</div><footer><div>'+(second?'Fighter &nbsp; / &nbsp; Yara':'Esc &nbsp; Back')+'</div><div class="ink">'+(second?'Bind echo':'Choose Yara')+'</div></footer></main>'
 }
-const hash=location.hash.slice(1);show(hash[0]||'A',hash[1]==='2')
+const hash = location.hash.slice(1)
+const layout = hash[0] === 'B' ? 'B' : hash[0] === 'C' ? 'C' : 'A'
+show(layout, hash[1] === '2')
 </script>
 </html>
