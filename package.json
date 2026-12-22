@@ -20,7 +20,7 @@
     "test:matrix": "node scripts/matrix.mjs"
   },
   "dependencies": {
-    "phaser": "3.90.0"
+    "phaser": "4.3.0"
   },
   "devDependencies": {
     "@fontsource/barlow": "^5.2.5",

@@ -35,3 +35,5 @@ jobs:
         run: node scripts/check-design.mjs
       - name: Play on desktop and touch layouts
         run: npm run smoke
+      - name: Exercise every fighter and arena in WebGL
+        run: npm run test:matrix -- --gl

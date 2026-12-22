@@ -4,7 +4,7 @@ import { harness, tap, shot } from './browser.mjs'
 import assert from 'node:assert/strict'
 const has = (k) => process.argv.includes('--' + k)
 const engine = has('webkit') ? 'webkit' : has('firefox') ? 'firefox' : 'chromium'
-const h = await harness(engine, { standalone: has('standalone') })
+const h = await harness(engine, { standalone: has('standalone'), gl: has('gl') })
 const sizes = [
   ['mobile', 390, 844],
   ['tiny', 320, 568],
@@ -82,7 +82,12 @@ try {
     window.more(16)
     if (
       scene.gpu &&
-      scene.pool.some((o) => o.visible && o.tintFill && o.texture?.key?.startsWith(g.ids[1] + '-'))
+      scene.pool.some(
+        (o) =>
+          o.visible &&
+          o.tintMode === window.Phaser.TintModes.FILL &&
+          o.texture?.key?.startsWith(g.ids[1] + '-')
+      )
     ) {
       throw Error('Hit flash still visible during Last Rite')
     }
