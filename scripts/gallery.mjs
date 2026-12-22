@@ -34,7 +34,8 @@ async function gallery(name, w, height, touch) {
   await go('stage:garden')
   await go('fight')
   if (!has('fight')) await snap('vs', 800)
-  await go('skip')
+  // A slow first WebGL frame can outlast the intro. The match HUD is required either way.
+  await p.evaluate(() => document.querySelector('[data-act=skip]')?.click())
   await p.locator('.match-head').waitFor()
   await snap('round', 270)
   await snap('game', 2000)
