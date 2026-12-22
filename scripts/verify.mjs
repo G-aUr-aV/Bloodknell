@@ -8,6 +8,8 @@ import { voiceLines } from '../src/story.js'
 import { tools, echoMove } from '../src/moves.js'
 
 const read = (key) => fs.readFileSync(key, 'utf8')
+assert(read('dist/phaser.js') === read('node_modules/phaser/dist/phaser.min.js'), 'Stale Phaser bundle')
+assert.equal(read('licenses/phaser.md'), read('node_modules/phaser/LICENSE.md').replaceAll('\r\n', '\n'))
 const inventory = (folder) =>
   fs
     .readdirSync(folder, { recursive: true })

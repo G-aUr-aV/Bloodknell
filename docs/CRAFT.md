@@ -25,7 +25,7 @@ Miri hides the final overhead behind two fast beats. Her close-range specialty i
 
 ## Combat and presentation
 
-- **Phaser 3.90** renders the fight. Its scene, texture manager, animation loop and pooled images handle the arena. The app chooses WebGL when the capability check succeeds and Canvas on machines without a suitable GPU. The menus and input surface are HTML. A finger can steer while another attacks.
+- **Phaser 4.3** renders the fight. Its scene, texture manager, animation loop and pooled images handle the arena. The app chooses WebGL when the capability check succeeds and Canvas on machines without a suitable GPU. The menus and input surface are HTML. A finger can steer while another attacks.
 - **A fixed 60 Hz combat clock** gives each move explicit startup, hit windows and recovery. Inputs are buffered through hit stop. Attack windows are gathered before resolving trades. The CPU chooses from a delayed history of positions and poses. Four difficulty settings change its reaction time and tactics.
 - **Replays** record input bits and the touch approach setting, reconstruct a fresh match and skip the CPU and record-writing path. Seeking rebuilds recent visual events. A replay is local to the current result.
 - **Training** runs the examples through the same combat code as a player. Show me slows input timing by half and highlights each chord on the current control layout. A manual input takes over. Only the player can earn lesson credit. Practice combo repeats a single fighter’s signature string and counts successful attempts.

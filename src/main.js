@@ -848,7 +848,7 @@ function drawDialog() {
         icon('bell') +
         '<h3>The drowned city of Orra</h3><p>An original fighting game made with Codex. Character art, environments and hand-lettered logo created with OpenAI image generation.</p>' +
         '<h3>Sound</h3><p>Original synthesized score and effects. Dialogue and announcer performed by synthetic voices using Kokoro.</p>' +
-        '<h3>Built with</h3><p>Phaser 3 · Barlow and Barlow Condensed by Jeremy Tribby · Cinzel by Natanael Gama.</p>' +
+        '<h3>Built with</h3><p>Phaser 4 · Barlow and Barlow Condensed by Jeremy Tribby · Cinzel by Natanael Gama.</p>' +
         '<p class="subtle">Bloodknell · Edition 1.0</p></div>'
     )
   dialog.innerHTML = screen

@@ -195,8 +195,7 @@ class ArenaScene extends Phaser.Scene {
       .setVisible(true)
       .setAlpha(Math.min(1, opacity))
     if (this.gpu) {
-      p.setTint(tint)
-      p.tintFill = false
+      p.setTint(tint).setTintMode(Phaser.TintModes.MULTIPLY)
     }
     return p
   }
@@ -249,7 +248,7 @@ class ArenaScene extends Phaser.Scene {
       return
     }
     const obj = this.world(key, cx, cy, w * scale, h * scale, alpha, angle, face < 0, name, options.tint)
-    if (options.flash && this.gpu && obj) obj.setTintFill(options.flash)
+    if (options.flash && this.gpu && obj) obj.setTint(options.flash).setTintMode(Phaser.TintModes.FILL)
     return obj
   }
   weatherLayer(front, reduced, low) {

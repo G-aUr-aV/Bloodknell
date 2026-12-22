@@ -102,6 +102,19 @@ try {
         )
         const echo = test({ 0: 'echo' }, 58).find((e) => e.key === 'echo' && e.type === 'impact')?.id
         const knell = test({ 0: 'super' }, 126).find((e) => e.type === 'cinema')?.id
+        if (scene.gpu) {
+          // Reuse the same image for a hit and a normal pose, as the renderer does across frames.
+          const pose = { x: scene.center, y: 0, frame: 0, face: 1 }
+          const slot = scene.offset
+          const sprite = scene.body(id, pose, { flash: 0xffdcc0 })
+          if (sprite?.tintMode !== window.Phaser.TintModes.FILL) throw Error(id + ' missing hit flash')
+          scene.offset = slot
+          const next = scene.body(id, pose)
+          if (next !== sprite || next.tintMode !== window.Phaser.TintModes.MULTIPLY)
+            throw Error(id + ' retained hit flash')
+          next.setVisible(false)
+          scene.offset = slot
+        }
         const textures = [...scene.current]
         const frames = Array.from({ length: 60 }, (_, n) => {
           const key = id + '-' + 'abcde'[Math.floor(n / 12)]
