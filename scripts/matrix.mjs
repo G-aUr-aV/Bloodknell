@@ -8,6 +8,8 @@ const engine = has('webkit') ? 'webkit' : has('firefox') ? 'firefox' : 'chromium
 const h = await harness(engine, { gl: has('gl') })
 try {
   const p = await h.make(1056, 626, false, { reducedMotion: 'reduce' })
+  // SwiftShader must drain a burst of synchronous renders before Playwright can observe a stable frame.
+  if (has('gl')) p.setDefaultTimeout(45000)
   await p.addInitScript(() => {
     if (window.self === window.top) return
     Object.defineProperty(window, 'localStorage', {
