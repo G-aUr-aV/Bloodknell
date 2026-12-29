@@ -27,7 +27,7 @@
     "@fontsource/barlow-condensed": "^5.2.5",
     "@fontsource/cinzel": "^5.2.5",
     "esbuild": "0.28.2",
-    "oxlint": "1.98.0",
+    "oxlint": "1.99.0",
     "playwright-core": "1.66.1",
     "prettier": "3.10.3",
     "sharp": "0.35.6"
